@@ -106,6 +106,10 @@
   .aceite input[type="checkbox"]:checked { background: var(--primaria); border-color: var(--primaria); }
   .aceite input[type="checkbox"]:checked::after { content: ""; position: absolute; left: 7px; top: 2px; width: 7px; height: 13px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
   .aceite span { padding-top: 2px; }
+  .aceite-chamada { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: var(--primaria-escura); }
+  .aceite.faltando { background: #fdecec; box-shadow: inset 0 0 0 2px #d93838; }
+  .aceite.faltando input[type="checkbox"] { border-color: #d93838; }
+  .aceite-aviso { margin: 6px 0 0; padding: 10px 12px; border-radius: 10px; background: #d93838; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.4; }
   .escondido { display: none !important; }
 
   /* Dropzones de arquivo */
@@ -434,10 +438,12 @@
     <section class="cartao">
       <div class="cartao-cabecalho"><span class="numero-secao">7</span><h2>Consentimento</h2></div>
       <div class="campo">
+        <p class="aceite-chamada">Para concluir, marque a caixa abaixo.</p>
         <label class="aceite" for="consentimento_lgpd">
           <input type="checkbox" id="consentimento_lgpd" required />
           <span>Autorizo Milton Geovani Bergamaschi a usar os dados que informei neste formulário, incluindo dados de saúde, fotos posturais e exames, para:</span>
         </label>
+        <div id="aviso-consentimento" class="aceite-aviso escondido" role="alert">Falta marcar a caixa acima para concluir. Toque na caixa ou no texto ao lado dela.</div>
         <ol style="margin:8px 0 0 30px; padding:0; font-size:14px; line-height:1.5;">
           <li>elaborar minha avaliação postural e montar meu treino;</li>
           <li>acompanhar minha evolução durante a consultoria;</li>
@@ -992,6 +998,22 @@ function erroDeValidacao(mensagem) {
   erro.validacao = true;
   return erro;
 }
+
+// 10/12 (Milton): aviso próprio e visível quando tentam concluir sem marcar o consentimento, no lugar do balão do navegador.
+(() => {
+  const cb = document.getElementById("consentimento_lgpd");
+  const aviso = document.getElementById("aviso-consentimento");
+  const linha = cb.closest("label");
+  cb.addEventListener("invalid", (e) => {
+    e.preventDefault();
+    aviso.classList.remove("escondido"); linha.classList.add("faltando");
+    const primeiro = document.querySelector("#form-avaliacao input:invalid, #form-avaliacao textarea:invalid, #form-avaliacao select:invalid");
+    if (primeiro === cb) linha.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  cb.addEventListener("change", () => {
+    if (cb.checked) { aviso.classList.add("escondido"); linha.classList.remove("faltando"); }
+  });
+})();
 
 document.getElementById("form-avaliacao").addEventListener("submit", async (evento) => {
   evento.preventDefault();
