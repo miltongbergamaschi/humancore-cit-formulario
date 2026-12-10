@@ -100,6 +100,12 @@
   .opcoes label.selecionada { background: var(--primaria); border-color: var(--primaria); color: #fff; }
   .opcoes label input { position: absolute; opacity: 0; width: 0; height: 0; }
 
+  /* 10/12: caixa do consentimento grande e fácil de tocar no celular (no iPhone e no navegador do WhatsApp a caixa de 13 px não pegava o toque). */
+  .campo label.aceite { display: flex; align-items: flex-start; gap: 12px; font-weight: 400; cursor: pointer; padding: 12px; margin: 0 -12px; border-radius: 10px; -webkit-tap-highlight-color: rgba(0,0,0,0.05); touch-action: manipulation; }
+  .aceite input[type="checkbox"] { -webkit-appearance: none; appearance: none; flex: 0 0 26px; width: 26px; height: 26px; margin: 0; border: 2px solid #8a948f; border-radius: 7px; background: #fff; cursor: pointer; position: relative; }
+  .aceite input[type="checkbox"]:checked { background: var(--primaria); border-color: var(--primaria); }
+  .aceite input[type="checkbox"]:checked::after { content: ""; position: absolute; left: 7px; top: 2px; width: 7px; height: 13px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+  .aceite span { padding-top: 2px; }
   .escondido { display: none !important; }
 
   /* Dropzones de arquivo */
@@ -428,8 +434,8 @@
     <section class="cartao">
       <div class="cartao-cabecalho"><span class="numero-secao">7</span><h2>Consentimento</h2></div>
       <div class="campo">
-        <label style="display:flex; align-items:flex-start; gap:8px; font-weight:400;">
-          <input type="checkbox" id="consentimento_lgpd" required style="margin-top:3px; width:auto;" />
+        <label class="aceite" for="consentimento_lgpd">
+          <input type="checkbox" id="consentimento_lgpd" required />
           <span>Autorizo Milton Geovani Bergamaschi a usar os dados que informei neste formulário, incluindo dados de saúde, fotos posturais e exames, para:</span>
         </label>
         <ol style="margin:8px 0 0 30px; padding:0; font-size:14px; line-height:1.5;">
